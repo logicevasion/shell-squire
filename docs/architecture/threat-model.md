@@ -370,6 +370,30 @@ A denied operation does not require session termination if containment remains e
 
 OWASP LLM and agentic application risk categories and MITRE ATLAS informed threat identification and terminology during planning. They are not the structure of this threat model or a compliance checklist. Relevant themes include prompt injection and goal hijack (T01), sensitive information disclosure (T04/T06), excessive agency and privilege/tool misuse (T03/T07), supply-chain risk and unexpected execution (T09), persistent context/state poisoning (T08), and unbounded resource consumption (SR13). These relationships are conceptual, not claims of complete framework coverage. See [OWASP GenAI Security Project](https://genai.owasp.org/) and [MITRE ATLAS](https://atlas.mitre.org/) for framework references.
 
+### 11.1 OWASP Securing Agentic Applications V2
+
+**Reference:** OWASP GenAI Security Project, *Securing Agentic Applications V2: A Builder & Defender's Guide*, Version 2.0, October 2026.
+
+This guide serves as a supplementary architectural, implementation, and security assurance reference for Shell Squire.
+
+Particularly relevant areas include:
+
+- Agent control-plane integrity and instruction provenance.
+- Agent identity, privilege separation, and delegated authority.
+- Capability composition risk, including the Lethal Trifecta and Rule of Two.
+- Deterministic runtime isolation and execution integrity.
+- Security hooks and enforcement-point coverage.
+- Coding-agent-specific security controls.
+- Tool and skill supply-chain security.
+- Lifecycle security assurance and behavioral verification.
+- Virtual machine and runtime hardening.
+
+These recommendations inform the implementation and verification of Shell Squire's existing security requirements (TM-SR01–TM-SR15).
+
+The guide is an informative reference rather than a binding compliance standard. Its recommendations are evaluated according to Shell Squire's threat model, intended operating environment, implementation feasibility, and v0.1 scope.
+
+Alignment with this guidance does not constitute evidence that a particular security control has been implemented or verified.
+
 ## 12. Phase 4 conclusion
 
 The v0.1 design baseline consists of nine threats and fifteen agreed requirements. All threats have corresponding controls. The central architectural principle is that model behavior and runtime enforcement are separate: the agent generates and investigates, independently enforced controls constrain its authority, deterministic tooling validates where practical, and the human administers policy and accepts changes. Implementation feasibility remains open for several hard requirements, particularly credential isolation, Git metadata protection, network coverage and inherited execution containment. Finalizing this threat model does not establish that those requirements have been achieved.
